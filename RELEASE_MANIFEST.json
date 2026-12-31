@@ -1,0 +1,10 @@
+{
+  "assets": [
+    {
+      "file": "va_specprune_model.pth",
+      "run": "va_specprune",
+      "sha256": "59577ed737026ef57185765b4467a15bdd68ffec1287750a0d85eb0ad5c58a1e",
+      "mb": 58.5
+    }
+  ]
+}
