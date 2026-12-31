@@ -8,11 +8,11 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.015 | 0 / 1 |
+| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.320 | 0 / 1 |
 
 ## Method
 
-Image tokens are pruned with the attention of the previous inference and changed patches, then again at a middle layer; more tokens are kept during slow motion. Reference as above for an ignored instruction; minimum = the larger of reference + 0.20 and 0.9 x the success of the uncompressed policy of the same run (see `result.json`). Base shared by the VLA repositories of this phase: frozen public SmolVLM-256M-Instruct (first 12 language layers, Apache-2.0) and a flow-matching action expert (4 layers, 384 wide), the layout of SmolVLA at a smaller size. In all of them two pointer queries made from the instruction attend to the image tokens, trained with an auxiliary loss on the demonstrated block and plate positions (not part of the papers). **These are not the SmolVLA weights and not the authors' base model.**
+Image tokens are pruned with the policy attention of the previous inference and changed patches, then again at a middle layer together with the relevance for the instruction; more tokens are kept during slow motion. The first inference of an episode is not pruned. Reference as above for an ignored instruction; minimum = the larger of reference + 0.20 and 0.9 x the success of the uncompressed policy of the same run (see `result.json`). Base shared by the VLA repositories of this phase: frozen public SmolVLM-256M-Instruct (first 12 language layers, Apache-2.0) and a flow-matching action expert (4 layers, 384 wide), the layout of SmolVLA at a smaller size. In all of them two pointer queries made from the instruction attend to the image tokens, trained with an auxiliary loss on the demonstrated block and plate positions (not part of the papers). **These are not the SmolVLA weights and not the authors' base model.**
 
 This is a **light re-implementation of the core idea** written for this check (small network, short schedule), not the authors' code and not a reproduction of the paper's numbers.
 
@@ -26,7 +26,7 @@ Value: closed-loop success rate (right block released on the right plate within 
 
 | seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
 |---|---|---|---|---|---|---|
-| 777 | `va_specprune` | 0.015 | 0.165 | 0.567 | 0.619 -> 0.039 | fail(below_min) |
+| 777 | `va_specprune_v2` | 0.320 | 0.165 | 0.562 | 0.623 -> 0.041 | fail(below_min) |
 
 ![training loss](curve.png)
 
@@ -40,19 +40,28 @@ Value: closed-loop success rate (right block released on the right plate within 
 | demos | 6000 |
 | simple_reference | 0.165 |
 | train_min | 15.0 |
-| success_uncompressed | 0.63 |
-| image_tokens_kept_of_64 | 25.5 |
+| success_uncompressed | 0.625 |
+| success_pruning_path_keeping_all | 0.625 |
+| image_tokens_kept_of_64 | 26.8333 |
 | peak_vram_gb | 2.17 |
 
 </details>
 
 One synthetic task with simple graphics and idealised gripping. This says nothing about LIBERO, SimplerEnv or real robots, and speed-ups claimed in the paper were not measured.
 
+## Earlier version (kept)
+
+First version: an error of ours, not a result of the method. The instruction stands before the image, so under the causal mask its attention to the image was always zero; the token score was undefined and instruction tokens were dropped. Version 2 computes this relevance without the causal mask, uses the attention of the action policy from the previous inference and leaves the first inference complete.
+
+| seed | run | value | reference | minimum | loss first 10 % -> last 10 % | S verdict |
+|---|---|---|---|---|---|---|
+| 777 | `va_specprune` | 0.015 | 0.165 | 0.567 | 0.619 -> 0.039 | fail(below_min) |
+
 ## Known failures - challengers welcome
 
 **This method did not pass the S rule here (seed 777).** The failed runs are published as they are:
 
-- seed 777 (`va_specprune`): fail(below_min) - 0.014999999664723873 < 0.567
+- seed 777 (`va_specprune_v2`): fail(below_min) - 0.3199999928474426 < 0.5625
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
@@ -60,14 +69,14 @@ S rule: completed; mean training loss of the last 10 % of the steps <= 0.8 x the
 
 ## Weights
 
-Release v1.0: `va_specprune_model.pth` (58.5 MB), SHA-256 `59577ed737026ef57185765b4467a15bdd68ffec1287750a0d85eb0ad5c58a1e`.
+Release v1.0: `va_specprune_v2_model.pth` (58.5 MB), SHA-256 `57c70a5dfa5ea73d895e31286ed13c092475b4cb33a6321617e10b68dc22d953`.
 
 ## Reproduce
 
 ```bash
 export P2_ROOT=$PWD/work && mkdir -p $P2_ROOT/datasets   # put the data named above in $P2_ROOT/datasets
 cd code
-P2_SEED=777 python p11_vla.py --model specprune --name va_specprune
+P2_SEED=777 python p11_vla.py --model specprune --name va_specprune_v2
 python s_table.py
 ```
 

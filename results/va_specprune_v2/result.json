@@ -1,0 +1,35 @@
+{
+  "model": "va_specprune_v2",
+  "group": "VLA",
+  "stage": "S-train",
+  "metric": "success_rate",
+  "value": 0.3199999928474426,
+  "baseline": 0.16500000655651093,
+  "criteria": {
+    "loss_drop": 0.8,
+    "metric_min": 0.5625
+  },
+  "status": "ok",
+  "reason": "",
+  "start": "2026-12-31 15:00:57",
+  "extra": {
+    "trained_params": 14618117,
+    "base": "SmolVLM-256M-Instruct (first 12 language layers, frozen) + flow-matching expert",
+    "light_reimplementation": true,
+    "seed": 777,
+    "bs": 32,
+    "demos": 6000,
+    "simple_reference": 0.16500000655651093,
+    "train_min": 15.0,
+    "success_uncompressed": 0.625,
+    "success_pruning_path_keeping_all": 0.625,
+    "image_tokens_kept_of_64": 26.833333333333332,
+    "peak_vram_gb": 2.17,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+  },
+  "first10_loss": 0.622539288818745,
+  "last10_loss": 0.040878543017537634,
+  "steps": 32651,
+  "gpu_h": 0.275,
+  "end": "2026-12-31 15:17:25"
+}
