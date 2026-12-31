@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.320 | 1 / 3 |
+| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.320 | 3 / 5 |
 
 ## Method
 
@@ -29,8 +29,10 @@ Value: closed-loop success rate (right block released on the right plate within 
 | 777 | `va_specprune_v2` | 0.320 | 0.165 | 0.562 | 0.623 -> 0.041 | fail(below_min) |
 | 778 | `va_specprune_v2_s778` | 0.990 | 0.165 | 0.900 | 0.413 -> 0.013 | pass |
 | 779 | `va_specprune_v2_s779` | 0.325 | 0.165 | 0.634 | 0.619 -> 0.040 | fail(below_min) |
+| 780 | `va_specprune_v2_s780` | 0.995 | 0.165 | 0.895 | 0.389 -> 0.013 | pass |
+| 781 | `va_specprune_v2_s781` | 0.980 | 0.165 | 0.895 | 0.388 -> 0.013 | pass |
 
-All 3 finished seeds: mean 0.545, range 0.320 - 0.990 (failed runs included).
+All 5 finished seeds: mean 0.722, range 0.320 - 0.995 (failed runs included).
 
 ![training loss](curve.png)
 
