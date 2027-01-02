@@ -8,7 +8,7 @@ Part of the Physical AI Spider Grid (PAI-SG) of the Statera Working Group. **S l
 
 | item | function (Taxonomy) | learning paradigm | evidence_level | S verdict (seed 777) | value (seed 777) | seeds passed |
 |---|---|---|---|---|---|---|
-| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.320 | 3 / 5 |
+| SpecPrune-VLA | `control.action_policy` | supervised (imitation) | from_scratch action expert on a frozen public VLM, S budget | fail(below_min) | 0.320 | 3 / 6 |
 
 ## Method
 
@@ -31,8 +31,9 @@ Value: closed-loop success rate (right block released on the right plate within 
 | 779 | `va_specprune_v2_s779` | 0.325 | 0.165 | 0.634 | 0.619 -> 0.040 | fail(below_min) |
 | 780 | `va_specprune_v2_s780` | 0.995 | 0.165 | 0.895 | 0.389 -> 0.013 | pass |
 | 781 | `va_specprune_v2_s781` | 0.980 | 0.165 | 0.895 | 0.388 -> 0.013 | pass |
+| 782 | `va_specprune_v2_s782` | 0.310 | 0.165 | 0.594 | 0.608 -> 0.039 | fail(below_min) |
 
-All 5 finished seeds: mean 0.722, range 0.320 - 0.995 (failed runs included).
+All 6 finished seeds: mean 0.653, range 0.310 - 0.995 (failed runs included).
 
 ![training loss](curve.png)
 
@@ -69,6 +70,7 @@ First version: an error of ours, not a result of the method. The instruction sta
 
 - seed 777 (`va_specprune_v2`): fail(below_min) - 0.3199999928474426 < 0.5625
 - seed 779 (`va_specprune_v2_s779`): fail(below_min) - 0.32499998807907104 < 0.6345
+- seed 782 (`va_specprune_v2_s782`): fail(below_min) - 0.3100000023841858 < 0.594
 
 If you can make it pass on the same data and budget, please open an Issue or a Pull Request with your change and the resulting `results/<run>/` files.
 
